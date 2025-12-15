@@ -1,0 +1,136 @@
+# ============================================
+# Root Level Ignores
+# ============================================
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# ============================================
+# Frontend (Next.js/React)
+# ============================================
+
+# Dependencies
+frontend/node_modules/
+frontend/.pnp
+frontend/.pnp.*
+frontend/.yarn/*
+!frontend/.yarn/patches
+!frontend/.yarn/plugins
+!frontend/.yarn/releases
+!frontend/.yarn/versions
+
+# Next.js
+frontend/.next/
+frontend/out/
+frontend/build/
+frontend/dist/
+
+# Testing
+frontend/coverage/
+frontend/.nyc_output/
+
+# TypeScript
+frontend/*.tsbuildinfo
+frontend/next-env.d.ts
+
+# Vercel
+frontend/.vercel
+
+# ============================================
+# Backend (Python/FastAPI)
+# ============================================
+
+# Python
+backend/__pycache__/
+backend/*.py[cod]
+backend/*$py.class
+backend/*.so
+backend/.Python
+
+# Virtual environments
+backend/venv/
+backend/env/
+backend/ENV/
+backend/.venv/
+backend/.env/
+
+# Distribution / packaging
+backend/build/
+backend/dist/
+backend/*.egg-info/
+backend/.eggs/
+backend/wheels/
+
+# Testing
+backend/.pytest_cache/
+backend/.coverage
+backend/htmlcov/
+backend/.tox/
+
+# MyPy
+backend/.mypy_cache/
+backend/.dmypy.json
+backend/dmypy.json
+
+# Jupyter Notebook
+backend/.ipynb_checkpoints
+
+# Database
+backend/*.db
+backend/*.sqlite
+backend/*.sqlite3
+backend/data.db
+
+# Alembic
+backend/alembic/versions/*.pyc
+
+# ============================================
+# Docker & Database
+# ============================================
+
+# Docker volumes
+postgres_data/
+redis_data/
+
+# Database dumps
+*.sql.gz
+*.dump
+
+# ============================================
+# Misc
+# ============================================
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+.DS_Store
+
+# Archives
+*.zip
+*.tar.gz
+*.rar
