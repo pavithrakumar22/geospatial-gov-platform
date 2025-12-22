@@ -25,3 +25,21 @@ CREATE INDEX idx_users_created_at ON users(created_at);
 INSERT INTO users (name, email, password_hash, role) VALUES 
 ('System Administrator', 'admin@gov.in', '$2b$12$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', 'ADMIN')
 ON CONFLICT (email) DO NOTHING;
+
+-- Create regions table
+CREATE TABLE IF NOT EXISTS regions (
+    id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    description TEXT,
+    geom GEOMETRY(POLYGON, 4326) NOT NULL,
+    created_by UUID NOT NULL REFERENCES users(id),
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Create spatial index on geometry column
+CREATE INDEX IF NOT EXISTS idx_regions_geom ON regions USING GIST(geom);
+
+-- Create standard indexes
+CREATE INDEX IF NOT EXISTS idx_regions_name ON regions(name);
+CREATE INDEX IF NOT EXISTS idx_regions_created_by ON regions(created_by);
+CREATE INDEX IF NOT EXISTS idx_regions_created_at ON regions(created_at);

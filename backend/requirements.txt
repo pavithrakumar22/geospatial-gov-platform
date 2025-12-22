@@ -6,6 +6,7 @@ uvicorn[standard]==0.24.0
 sqlalchemy==2.0.23
 psycopg2-binary==2.9.9  # PostgreSQL driver (pre-compiled for Windows)
 asyncpg==0.29.0  # Pure Python, no C dependencies!
+geoalchemy2==0.14.3  # PostGIS support
 
 # Authentication
 python-jose[cryptography]==3.3.0
