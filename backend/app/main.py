@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager
 from app.core.config import settings
 from app.database import engine, Base
 from app.auth.router import router as auth_router
+from app.routers.regions import router as regions_router
 
 
 
@@ -45,6 +46,7 @@ app.add_middleware(
 
 # Include routers
 app.include_router(auth_router, prefix="/api/auth")
+app.include_router(regions_router)
 
 
 @app.get("/")

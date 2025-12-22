@@ -1,23 +1,23 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import { useRouter } from 'next/navigation'
-import { authService } from '@/lib/auth'
-import { UserRole } from '@/types'
-import { 
-  LayoutDashboard, 
-  Map, 
-  AlertCircle, 
-  Users,
-  Settings,
-  LogOut,
-  ChevronRight,
-  BarChart3,
-  Globe,
-  Shield
-} from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { Card, CardContent } from '@/components/ui/Card'
+import { authService } from '@/lib/auth'
+import { UserRole } from '@/types'
+import {
+  AlertCircle,
+  BarChart3,
+  ChevronRight,
+  Globe,
+  LayoutDashboard,
+  LogOut,
+  Map,
+  Settings,
+  Shield,
+  Users
+} from 'lucide-react'
+import { useRouter } from 'next/navigation'
+import { useEffect, useState } from 'react'
 import toast from 'react-hot-toast'
 
 export default function DashboardPage() {
@@ -253,7 +253,7 @@ export default function DashboardPage() {
           <h3 className="text-lg font-semibold text-slate-900 mb-4">
             Quick Actions
           </h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <Card>
               <CardContent className="p-5">
                 <h4 className="font-semibold text-slate-900 mb-2">
@@ -288,6 +288,32 @@ export default function DashboardPage() {
                 >
                   Open Swagger UI
                 </Button>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardContent className="p-5 flex flex-col h-full">
+                <h4 className="font-semibold text-slate-900 mb-2">
+                  Manage Regions
+                </h4>
+                <p className="text-sm text-slate-600 mb-4">
+                  View existing regions, draw new polygons, and manage geospatial areas.
+                </p>
+                <div className="mt-auto flex justify-between items-center">
+                  <span className="inline-flex items-center text-sm text-primary-600 font-medium gap-2">
+                    <Map className="w-4 h-4" />
+                    Regions workspace
+                  </span>
+                  <Button 
+                    variant="primary" 
+                    size="sm"
+                    onClick={() => router.push('/regions')}
+                    className="gap-2"
+                  >
+                    Open
+                    <ChevronRight className="w-4 h-4" />
+                  </Button>
+                </div>
               </CardContent>
             </Card>
           </div>
