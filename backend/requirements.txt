@@ -7,6 +7,8 @@ sqlalchemy==2.0.23
 psycopg2-binary==2.9.9  # PostgreSQL driver (pre-compiled for Windows)
 asyncpg==0.29.0  # Pure Python, no C dependencies!
 geoalchemy2==0.14.3  # PostGIS support
+shapely==2.0.2  # Geometry validation and manipulation
+numpy<2  # Required by Shapely, version 2.x causes compatibility issues
 
 # Authentication
 python-jose[cryptography]==3.3.0
