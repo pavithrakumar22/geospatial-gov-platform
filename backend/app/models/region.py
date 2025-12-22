@@ -1,4 +1,4 @@
-from sqlalchemy import Column, String, Text, DateTime, ForeignKey, Index
+from sqlalchemy import Column, String, Text, DateTime, ForeignKey
 from sqlalchemy.sql import func
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import relationship
@@ -20,6 +20,7 @@ class Region(Base):
     description = Column(Text, nullable=True)
     
     # PostGIS geometry - POLYGON in EPSG:4326 (WGS84)
+    # Spatial index is created in init.sql
     geom = Column(
         Geometry(geometry_type='POLYGON', srid=4326),
         nullable=False
@@ -36,11 +37,6 @@ class Region(Base):
         DateTime(timezone=True),
         server_default=func.now(),
         nullable=False
-    )
-    
-    # Define spatial index
-    __table_args__ = (
-        Index('idx_regions_geom', 'geom', postgresql_using='gist'),
     )
     
     def __repr__(self):

@@ -5,6 +5,9 @@ from app.core.config import settings
 from app.database import engine, Base
 from app.auth.router import router as auth_router
 
+
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Lifespan context manager for startup/shutdown events"""
@@ -42,6 +45,7 @@ app.add_middleware(
 
 # Include routers
 app.include_router(auth_router, prefix="/api/auth")
+
 
 @app.get("/")
 async def root():
